@@ -28,10 +28,10 @@ signed main() {
     cout << 1 << '\n';
     // Macro from your snippet
     #define get(l, r) generateRandomInt(l, r)
-    int n = get(2, 5), k = get(3, 3);
-    cout << n << ' ' << k << '\n';
+    int n = get(1, 5), s = get(0, 5);
+    cout << n << " " << s << '\n';
     for(int i = 0; i < n; i++) {
-        cout << get(0, 1) << " ";
+        cout << get(-10, 10) << " ";
     }
     cout << '\n';
 }

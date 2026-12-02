@@ -33,12 +33,44 @@ string brute(vector<int> a, int k) {
     return dfs(dfs, a) ? "Alice" : "Bob";
 }
 
+int div(string s) {
+    int n = s.size();
+    set<string> st;
+    for(int l = 0; l < n; l++) {
+        for(int r = l; r < n; r++) {
+            string tmp = s;
+            for(int k = l; k <= r; k++) {
+                tmp[k] = '1';
+            }
+            st.insert(tmp);
+            tmp = s;
+            for(int k = l; k <= r; k++) {
+                tmp[k] = '0';
+            }
+            st.insert(tmp);
+        }
+    }
+    return (int)st.size();
+}
 void solve() {
-    int n, k;
-    cin >> n >> k;
+    int n, s;
+    cin >> n >> s;
     vector<int> a(n);
     for(int &i: a) cin >> i;
-    cout << brute(a, k) << '\n';
+    a.push_back(-10000);
+    n++;
+    int ans = 0;
+    for(int i = 0; i < n; i++) {
+        int cur = s;
+        for(int j = i; j < n; j++) {
+            cur += a[j];
+            if (cur < 0) {
+                ans = max(ans, j - i);
+                break;
+            }
+        }
+    }
+    cout << (ans == 0 ? -1 : ans) << '\n';
 }
 
 signed main() {

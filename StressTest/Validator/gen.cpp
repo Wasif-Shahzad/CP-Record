@@ -17,7 +17,7 @@ int generateRandomInt(int l, int r) {
     // which causes identical values in tight loops.
     static unsigned seed = std::chrono::high_resolution_clock::now().time_since_epoch().count();
     static std::mt19937 eng(seed);
-    
+
     std::uniform_int_distribution<int> distrib(l, r);
     return distrib(eng);
 }
@@ -28,8 +28,10 @@ signed main() {
     // cout << 1 << '\n';
     // Macro from your snippet
     #define get(l, r) generateRandomInt(l, r)
-    cout << 1 << '\n';
-    int n = get(1, 7), m = get(1, 7);
-    int a = get(1, m), b = get(1, n);
-    cout << n << ' ' << m << " "<< a << " "<< b << '\n';
+    int n = get(1, 4);
+    cout << n << '\n';
+    for(int i = 0; i < n; i++) {
+        int x = get(1, 5), y = get(1, 5);
+        cout << x << " " << y << " " << get(x + 1, 6) << " " << get(y + 1, 6) << '\n';
+    }
 }
